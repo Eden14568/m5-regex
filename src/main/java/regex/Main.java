@@ -38,8 +38,14 @@ public class Main {
      * @return whether the string satisfies the password requirements
      */
     public static boolean checkForPassword(String str, int minLength) {
-        final boolean propertyOne = Pattern.matches("REPLACE WITH CORRECT REGEX", str);
-        // as needed, modify this code.
+        if (str == null || str.length() < minLength) {
+            return false;
+        }
+        // ^(?=.*[a-z]) checks for at least one lowercase
+        // (?=.*[A-Z]) checks for at least one uppercase
+        // (?=.*\d) checks for at least one digit
+        // .+ checks that the string is non-empty (though minLength usually covers this)
+        final boolean propertyOne = Pattern.matches("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).+$", str);
         return propertyOne;
     }
 
@@ -55,7 +61,12 @@ public class Main {
      * @return a list containing the email addresses in the string.
      */
     public static List<String> extractEmails(String str) {
-        final Pattern pattern = Pattern.compile("REPLACE WITH CORRECT REGEX");
+        if (str == null) {
+            return new ArrayList<>();
+        }
+        // [A-Za-z0-9._%+-]+ matches the user part (at least one char)
+        // @(mail\.)?utoronto\.ca matches the specific domains required
+        final Pattern pattern = Pattern.compile("[A-Za-z0-9._%+-]+@(mail\\.)?utoronto\\.ca");
         final Matcher matcher = pattern.matcher(str);
         final List<String> result = new ArrayList<>();
         while (matcher.find()) {
@@ -76,6 +87,11 @@ public class Main {
      * @return whether str contains the same capital letter twice.
      */
     public static boolean checkForDoubles(String str) {
-        return str.matches("replace with correct regex");
+        if (str == null) {
+            return false;
+        }
+        // .*([A-Z]) matches any characters leading up to a capital letter (captured in group 1)
+        // .*\1.* matches any characters, followed by the exact same capital letter from group 1, followed by anything else
+        return str.matches(".*([A-Z]).*\\1.*");
     }
 }
